@@ -66,12 +66,6 @@ public class RequireReleaseLabelPolicy {
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
         public void build() {
-            Map<String, Object> pattern = Map.of(
-                    "metadata", Map.of(
-                            "labels", Map.of("release", "?*")
-                    )
-            );
-
             ClusterPolicy.builder()
                     .withName("policy-labels--pod--release")
                     .withValidationFailureAction(AUDIT)
@@ -85,12 +79,20 @@ public class RequireReleaseLabelPolicy {
                                     .withValidateMessage(
                                             "Метка 'release' обязательна для всех Pod'ов."
                                     )
-                                    .withValidatePattern(pattern)
+                                    .withValidatePattern(validatePattern())
                                     .build()
                     )
                     .build();
 
             context.log().info("ReleasePolicy ✅");
+        }
+
+        private static Map<String, Object> validatePattern() {
+            return Map.of(
+                    "metadata", Map.of(
+                            "labels", Map.of("release", "?*")
+                    )
+            );
         }
     }
 }

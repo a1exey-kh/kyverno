@@ -4,6 +4,7 @@ import com.pulumi.Context;
 import ru.kh.pulumi.kubernetes.kyverno.v1.ClusterPolicy;
 import ru.kh.pulumi.kubernetes.kyverno.v1.ClusterPolicyRule;
 
+import java.util.List;
 import java.util.Map;
 
 import static ru.kh.pulumi.kubernetes.kyverno.v1.types.ValidationFailureAction.AUDIT;
@@ -67,9 +68,31 @@ public class RequireResourceLimitsPolicy {
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
         public void build() {
-            Map<String, Object> pattern = Map.of(
+            ClusterPolicy.builder()
+                    .withName("policy-resources--pod--require-limits")
+                    .withValidationFailureAction(AUDIT)
+                    .withRule(
+                            ClusterPolicyRule.builder()
+                                    .withName("resources--require-limits")
+                                    .withMatchKind("Pod")
+                                    .withExcludeNamespaces(
+                                            "kube-system"
+                                    )
+                                    .withValidateMessage(
+                                            "Укажите resources.requests и resources.limits для cpu и memory."
+                                    )
+                                    .withValidatePattern(validatePattern())
+                                    .build()
+                    )
+                    .build();
+
+            context.log().info("RequireResourceLimitsPolicy ✅");
+        }
+
+        private static Map<String, Object> validatePattern() {
+            return Map.of(
                     "spec", Map.of(
-                            "containers", java.util.List.of(
+                            "containers", List.of(
                                     Map.of(
                                             "name", "?*",
                                             "resources", Map.of(
@@ -86,26 +109,6 @@ public class RequireResourceLimitsPolicy {
                             )
                     )
             );
-
-            ClusterPolicy.builder()
-                    .withName("policy-resources--pod--require-limits")
-                    .withValidationFailureAction(AUDIT)
-                    .withRule(
-                            ClusterPolicyRule.builder()
-                                    .withName("resources--require-limits")
-                                    .withMatchKind("Pod")
-                                    .withExcludeNamespaces(
-                                            "kube-system"
-                                    )
-                                    .withValidateMessage(
-                                            "Укажите resources.requests и resources.limits для cpu и memory."
-                                    )
-                                    .withValidatePattern(pattern)
-                                    .build()
-                    )
-                    .build();
-
-            context.log().info("RequireResourceLimitsPolicy ✅");
         }
     }
 }
