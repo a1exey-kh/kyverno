@@ -1,25 +1,26 @@
-package ru.kh.k8s.kyverno.services;
+package ru.kh.k8s.kyverno.services.reporter;
 
 import com.pulumi.Context;
 import ru.kh.pulumi.kubernetes.helm.v3.Chart;
 import ru.kh.pulumi.kubernetes.helm.v3.Release;
 
 /**
- * Деплой Helm-чарта Kyverno.
+ * Деплой Helm-чарта Policy Reporter.
  *
- * <p>Создаёт Helm-релиз {@code kyverno} на базе официального чарта
- * {@code kyverno/kyverno:3.8.2} (приложение Kyverno {@code v1.18.2})
+ * <p>Создаёт Helm-релиз {@code policy-reporter} на базе официального чарта
+ * {@code policy-reporter/policy-reporter:3.9.0}
  * в неймспейсе {@code kyverno}.</p>
  *
- * <p>Деплоит контроллеры: Admission, Background, Cleanup, Reports, Reports Server.</p>
+ * <p>Включает UI-дашборд ({@code ui.enabled: true}) и Kyverno-плагин
+ * ({@code plugin.kyverno.enabled: true}) для отображения BlockReports.</p>
  */
-public class Kyverno {
+public class PolicyReporter {
     /** Предотвращает прямое создание экземпляра. */
-    private Kyverno() {
+    private PolicyReporter() {
     }
 
     /**
-     * Создаёт новый билдер для развёртывания Kyverno.
+     * Создаёт новый билдер для развёртывания Policy Reporter.
      *
      * @return новый экземпляр {@link Builder}
      */
@@ -28,7 +29,7 @@ public class Kyverno {
     }
 
     /**
-     * Билдер для конфигурации и развёртывания Helm-релиза Kyverno.
+     * Билдер для конфигурации и развёртывания Helm-релиза Policy Reporter.
      *
      * <p>Обязательный параметр: {@link #context(Context)}.</p>
      */
@@ -48,28 +49,28 @@ public class Kyverno {
         }
 
         /**
-         * Создаёт Helm-релиз Kyverno.
+         * Создаёт Helm-релиз Policy Reporter.
          *
-         * <p>Релиз использует чарт {@code kyverno/kyverno} версии {@code 3.8.2}
+         * <p>Релиз использует чарт {@code policy-reporter/policy-reporter} версии {@code 3.9.0}
          * из проксирующего Helm-репозитория Nexus. Конфигурация чарта загружается
-         * из {@code app/src/main/resources/kyverno/helm/values.yaml}.</p>
+         * из {@code app/src/main/resources/policy-reporter/helm/values.yaml}.</p>
          *
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
         public void build() {
             Release.builder()
-                    .withName("kyverno")
+                    .withName("policy-reporter")
                     .withNamespace("kyverno")
                     .withChart(
                             new Chart(
-                                    "kyverno",
-                                    "http://192.168.100.51:8081/repository/helm-proxy-kyverno-kyverno.github.io",
-                                    "3.8.2"
+                                    "policy-reporter",
+                                    "http://192.168.100.51:8081/repository/helm-proxy-policy-reporter-kyverno.github.io",
+                                    "3.9.0"
                             )
                     )
                     .build();
 
-            context.log().info("Kyverno Release ✅");
+            context.log().info("Policy Reporter Release ✅");
         }
     }
 }

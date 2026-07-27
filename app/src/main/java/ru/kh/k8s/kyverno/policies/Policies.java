@@ -1,22 +1,27 @@
-package ru.kh.k8s.kyverno.polices;
+package ru.kh.k8s.kyverno.policies;
 
 import com.pulumi.Context;
-import ru.kh.k8s.kyverno.polices.labels.ReleasePolicy;
+import ru.kh.k8s.kyverno.policies.global.labels.RequireReleaseLabelPolicy;
+import ru.kh.k8s.kyverno.policies.global.resources.RequireResourceLimitsPolicy;
 
 /**
  * Агрегатор Kyverno-политик.
  *
- * <p>Оркестрирует деплой всех Kyverno ClusterPolicy через Pulumi.
- * Каждая конкретная политика реализована в отдельном классе
- * (например, {@link ReleasePolicy}) и вызывается отсюда.</p>
+ * <p>Оркестрирует деплой всех Kyverno-политик через Pulumi:
+ * <ul>
+ *   <li>{@code global/*} — {@code ClusterPolicy} для всего кластера</li>
+ *   <li>{@code namespaced/*} — {@code Policy} для конкретных неймспейсов</li>
+ * </ul>
+ * Каждая политика реализована в отдельном классе
+ * (например, {@link RequireReleaseLabelPolicy}) и вызывается отсюда.</p>
  *
  * <p>Использует билдеры {@code ClusterPolicy} и {@code ClusterPolicyRule}
  * из библиотеки {@code kubernetes-support}.</p>
  */
-public class PoliciesAggregator {
+public class Policies {
 
     /** Предотвращает прямое создание экземпляра. */
-    private PoliciesAggregator() {
+    private Policies() {
     }
 
     /**
@@ -55,9 +60,19 @@ public class PoliciesAggregator {
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
         public void build() {
-            ReleasePolicy.builder()
+            // Global policies (ClusterPolicy)
+
+            // Labels
+            RequireReleaseLabelPolicy.builder()
                     .context(context)
                     .build();
+
+            // Resources
+            RequireResourceLimitsPolicy.builder()
+                    .context(context)
+                    .build();
+
+            // Namespaced policies (Policy) — добавить по мере необходимости
 
             context.log().info("Policies ✅");
         }

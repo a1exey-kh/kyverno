@@ -2,19 +2,19 @@ package ru.kh.k8s.kyverno;
 
 import com.pulumi.Context;
 import com.pulumi.Pulumi;
-import ru.kh.k8s.kyverno.polices.PoliciesAggregator;
-import ru.kh.k8s.kyverno.polices.labels.ReleasePolicy;
-import ru.kh.k8s.kyverno.services.Kyverno;
-import ru.kh.k8s.kyverno.services.PolicyReporter;
+import ru.kh.k8s.kyverno.policies.Policies;
+import ru.kh.k8s.kyverno.services.Services;
+import ru.kh.k8s.kyverno.services.kyverno.Kyverno;
+import ru.kh.k8s.kyverno.services.reporter.PolicyReporter;
 
 /**
  * Entry point for the Kyverno + Policy Reporter Pulumi deployment.
  *
- * <p>Orchestrates the deployment of two Helm releases and an audit policy:
+ * <p>Orchestrates the deployment of two Helm releases and Kyverno policies:
  * <ol>
  *   <li>{@code Kyverno} — CNCF policy engine (admission controller, reports)</li>
  *   <li>{@code Policy Reporter} — policy reporting dashboard with optional Kyverno plugin</li>
- *   <li>{@code ReleasePolicy} — аудит-политика проверки переменной окружения {@code RELEASE}</li>
+ *   <li>{@code Policies} — global + namespaced Kyverno policies</li>
  * </ol>
  * All resources are deployed into the {@code kyverno} namespace.
  */
@@ -32,21 +32,17 @@ public class App {
      * <ol>
      *   <li>{@link Kyverno} — Helm release {@code kyverno} v3.8.2</li>
      *   <li>{@link PolicyReporter} — Helm release {@code policy-reporter} v3.9.0</li>
-     *   <li>{@link ReleasePolicy} — Kyverno ClusterPolicy {@code require-release-env} (AUDIT)</li>
+     *   <li>{@link Policies} — global + namespaced Kyverno policies</li>
      * </ol>
      *
      * @param context the Pulumi context, injected by {@link Pulumi#run}
      */
     public static void stack(Context context) {
-        Kyverno.builder()
+        Services.builder()
                 .context(context)
                 .build();
 
-        PolicyReporter.builder()
-                .context(context)
-                .build();
-
-        PoliciesAggregator.builder()
+        Policies.builder()
                 .context(context)
                 .build();
     }
