@@ -3,8 +3,6 @@ package ru.kh.k8s.kyverno.polices.labels;
 import com.pulumi.Context;
 import ru.kh.pulumi.kubernetes.kyverno.v1.ClusterPolicy;
 import ru.kh.pulumi.kubernetes.kyverno.v1.ClusterPolicyRule;
-import ru.kh.pulumi.kubernetes.kyverno.v1.types.FailurePolicyType;
-import ru.kh.pulumi.kubernetes.kyverno.v1.types.ValidationFailureAction;
 
 import java.util.Map;
 
