@@ -120,7 +120,7 @@ metadata:
   name: policy-reporter-monitoring-clusterpolicy-details-dashboard
   namespace: kyverno
   annotations:
-    grafana_folder: Policy Reporter
+    grafana_folder: Kyverno
   labels:
     grafana_dashboard: "1"
     app.kubernetes.io/name: policy-reporter-monitoring
@@ -1012,7 +1012,7 @@ metadata:
   name: policy-reporter-monitoring-overview-dashboard
   namespace: kyverno
   annotations:
-    grafana_folder: Policy Reporter
+    grafana_folder: Kyverno
   labels:
     grafana_dashboard: "1"
     app.kubernetes.io/name: policy-reporter-monitoring
@@ -1668,7 +1668,7 @@ metadata:
   name: policy-reporter-monitoring-policy-details-dashboard
   namespace: kyverno
   annotations:
-    grafana_folder: Policy Reporter
+    grafana_folder: Kyverno
   labels:
     grafana_dashboard: "1"
     app.kubernetes.io/name: policy-reporter-monitoring
