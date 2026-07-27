@@ -17,7 +17,7 @@ dependencies {
     implementation 'com.pulumi:pulumi:1.0.0'
     implementation 'com.pulumi:kubernetes:4.22.0'
     implementation 'ru.kh.pulumi:pulumi-support:0.1.0'
-    implementation 'ru.kh.pulumi:kubernetes-support:0.3.0'
+    implementation 'ru.kh.pulumi:kubernetes-support:0.3.1'
 
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
