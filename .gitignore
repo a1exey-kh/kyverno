@@ -16,3 +16,7 @@
 
 ### Mac OS ###
 .DS_Store
+
+### Helm
+helm/kyverno/kyverno/
+helm/policy-reporter/policy-reporter/
