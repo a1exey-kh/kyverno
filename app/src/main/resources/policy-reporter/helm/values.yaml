@@ -502,7 +502,7 @@ monitoring:
       # -- Annotation to enable folder storage using the k8s sidecar
       annotation: grafana_folder
       # -- Grafana folder in which to store the dashboards
-      name: Policy Reporter
+      name: Kyverno
     datasource:
       # -- Grafana Datasource Label
       label: Prometheus

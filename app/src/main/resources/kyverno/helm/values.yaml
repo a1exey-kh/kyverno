@@ -3,10 +3,6 @@ reportsServer:
   # -- Enable reports-server deployment alongside Kyverno
   enabled: true
 
-# Subchart reports-server overrides
-"reports-server":
-  imagePullSecrets: []
-
 # Test image configuration (used by readiness init containers)
 test:
   image:
@@ -204,7 +200,8 @@ grafana:
   namespace: ~
 
   # -- Grafana dashboard configmap annotations.
-  annotations: {}
+  annotations:
+    grafana_folder: Kyverno
 
   # -- Grafana dashboard configmap labels
   labels:
@@ -214,7 +211,7 @@ grafana:
   # according to https://grafana-operator.github.io/grafana-operator/docs/examples/dashboard_from_configmap/readme/
   grafanaDashboard:
     create: false
-    folder: kyverno
+    folder: Kyverno
     allowCrossNamespaceImport: true
     matchLabels:
       dashboards: "grafana"
