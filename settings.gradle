@@ -1,0 +1,2 @@
+rootProject.name = 'kyverno'
+include('app')

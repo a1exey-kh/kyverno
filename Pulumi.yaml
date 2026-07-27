@@ -1,0 +1,5 @@
+name: k8s.apps.kyverno
+description: Kyverno
+runtime: java
+backend:
+  url: s3://pulumi.k8s.apps.kyverno?endpoint=192.168.100.52:9000&region=ru-vlg&disableSSL=true&s3ForcePathStyle=true

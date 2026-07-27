@@ -1,0 +1,32 @@
+plugins {
+    id 'application'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    maven {
+        allowInsecureProtocol = true
+        url("http://192.168.100.51:8081/repository/maven-public")
+    }
+}
+
+dependencies {
+    implementation 'com.pulumi:pulumi:1.0.0'
+    implementation 'com.pulumi:kubernetes:4.22.0'
+    implementation 'ru.kh.pulumi:pulumi-support:0.1.0'
+    implementation 'ru.kh.pulumi:kubernetes-support:0.2.0'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'ru.kh.k8s.kyverno.App'
+}

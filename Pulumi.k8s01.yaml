@@ -1,0 +1,3 @@
+encryptionsalt: v1:Ca772+u776U=:v1:frNiOz5v3+F7u0LR:CpqWZ2CwXG1ZYSzG1qIFQT93TFqaAg==
+config:
+  kubernetes:context: k8s01-local
