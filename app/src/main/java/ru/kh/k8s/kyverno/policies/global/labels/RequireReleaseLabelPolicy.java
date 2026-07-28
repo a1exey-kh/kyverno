@@ -9,15 +9,9 @@ import java.util.Map;
 import static ru.kh.pulumi.kubernetes.kyverno.v1.types.ValidationFailureAction.AUDIT;
 
 /**
- * Глобальная аудит-политика: проверяет наличие метки {@code release}
- * в {@code metadata.labels} у Pod'ов во всём кластере.
+ * Требует наличия метки {@code release} у всех Pod'ов.
  *
- * <p>Политика работает в режиме {@code AUDIT} — нарушения только логируются
- * в аудит-журнал Kyverno и не блокируют создание/обновление ресурсов.
- * Используется для верификации записей в аудит-журнале Policy Reporter.</p>
- *
- * <p>Деплоится как Kyverno {@code ClusterPolicy} (CRD {@code kyverno.io/v1}) через
- * {@link ClusterPolicy} билдер из библиотеки {@code kubernetes-support}.</p>
+ * <p>Только аудит: нарушения логируются, но не блокируют создание ресурсов.
  */
 public class RequireReleaseLabelPolicy {
 
@@ -57,13 +51,7 @@ public class RequireReleaseLabelPolicy {
         }
 
         /**
-         * Создаёт Kyverno ClusterPolicy для аудит-проверки метки {@code release}.
-         *
-         * <p>Политика проверяет, что Pod содержит метку {@code release}
-         * с любым непустым значением в {@code metadata.labels}.
-         * Нарушения логируются в аудит-журнал (режим {@code AUDIT}).</p>
-         *
-         * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
+         * Деплоит политику как Kyverno ClusterPolicy.
          */
         public void build() {
             ClusterPolicy.builder()

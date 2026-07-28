@@ -5,13 +5,7 @@ import ru.kh.pulumi.kubernetes.helm.v3.Chart;
 import ru.kh.pulumi.kubernetes.helm.v3.Release;
 
 /**
- * Деплой Helm-чарта Kyverno.
- *
- * <p>Создаёт Helm-релиз {@code kyverno} на базе официального чарта
- * {@code kyverno/kyverno:3.8.2} (приложение Kyverno {@code v1.18.2})
- * в неймспейсе {@code kyverno}.</p>
- *
- * <p>Деплоит контроллеры: Admission, Background, Cleanup, Reports, Reports Server.</p>
+ * Деплой Kyverno через Helm-чарт.
  */
 public class Kyverno {
     /** Предотвращает прямое создание экземпляра. */
@@ -49,10 +43,6 @@ public class Kyverno {
 
         /**
          * Создаёт Helm-релиз Kyverno.
-         *
-         * <p>Релиз использует чарт {@code kyverno/kyverno} версии {@code 3.8.2}
-         * из проксирующего Helm-репозитория Nexus. Конфигурация чарта загружается
-         * из {@code app/src/main/resources/kyverno/helm/values.yaml}.</p>
          *
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
