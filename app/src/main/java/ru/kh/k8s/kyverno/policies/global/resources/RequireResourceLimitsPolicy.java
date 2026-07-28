@@ -10,16 +10,10 @@ import java.util.Map;
 import static ru.kh.pulumi.kubernetes.kyverno.v1.types.ValidationFailureAction.AUDIT;
 
 /**
- * Глобальная аудит-политика: проверяет наличие {@code resources.requests}
- * и {@code resources.limits} для cpu и memory у всех контейнеров Pod'ов.
+ * Требует наличия ресурсных запросов и лимитов у всех контейнеров Pod'ов.
  *
- * <p>Политика работает в режиме {@code AUDIT} — нарушения только логируются
- * в аудит-журнал Kyverno и не блокируют создание/обновление ресурсов.</p>
- *
- * <p>Системный неймспейс {@code kube-system} исключён из проверки.</p>
- *
- * <p>Деплоится как Kyverno {@code ClusterPolicy} (CRD {@code kyverno.io/v1}) через
- * {@link ClusterPolicy} билдер из библиотеки {@code kubernetes-support}.</p>
+ * <p>Только аудит: нарушения логируются, но не блокируют создание ресурсов.
+ * Системный неймспейс {@code kube-system} исключён.
  */
 public class RequireResourceLimitsPolicy {
 
@@ -59,13 +53,7 @@ public class RequireResourceLimitsPolicy {
         }
 
         /**
-         * Создаёт Kyverno ClusterPolicy для аудит-проверки ресурсов контейнеров.
-         *
-         * <p>Политика проверяет, что каждый контейнер в Pod содержит
-         * {@code resources.requests} и {@code resources.limits} для cpu и memory.
-         * Нарушения логируются в аудит-журнал (режим {@code AUDIT}).</p>
-         *
-         * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
+         * Деплоит политику как Kyverno ClusterPolicy.
          */
         public void build() {
             ClusterPolicy.builder()
