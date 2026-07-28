@@ -1,4 +1,4 @@
-package ru.kh.k8s.kyverno.polices.labels;
+package ru.kh.k8s.kyverno.policies.global.labels;
 
 import com.pulumi.Context;
 import ru.kh.pulumi.kubernetes.kyverno.v1.ClusterPolicy;
@@ -9,8 +9,8 @@ import java.util.Map;
 import static ru.kh.pulumi.kubernetes.kyverno.v1.types.ValidationFailureAction.AUDIT;
 
 /**
- * Аудит-политика: проверяет наличие метки {@code release}
- * в {@code metadata.labels} у Pod'ов.
+ * Глобальная аудит-политика: проверяет наличие метки {@code release}
+ * в {@code metadata.labels} у Pod'ов во всём кластере.
  *
  * <p>Политика работает в режиме {@code AUDIT} — нарушения только логируются
  * в аудит-журнал Kyverno и не блокируют создание/обновление ресурсов.
@@ -19,14 +19,14 @@ import static ru.kh.pulumi.kubernetes.kyverno.v1.types.ValidationFailureAction.A
  * <p>Деплоится как Kyverno {@code ClusterPolicy} (CRD {@code kyverno.io/v1}) через
  * {@link ClusterPolicy} билдер из библиотеки {@code kubernetes-support}.</p>
  */
-public class ReleasePolicy {
+public class RequireReleaseLabelPolicy {
 
     /** Предотвращает прямое создание экземпляра. */
-    private ReleasePolicy() {
+    private RequireReleaseLabelPolicy() {
     }
 
     /**
-     * Создаёт новый билдер для развёртывания ReleasePolicy.
+     * Создаёт новый билдер для развёртывания RequireReleaseLabelPolicy.
      *
      * @return новый экземпляр {@link Builder}
      */
@@ -66,28 +66,33 @@ public class ReleasePolicy {
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
         public void build() {
-            Map<String, Object> pattern = Map.of(
-                    "metadata", Map.of(
-                            "labels", Map.of("release", "?*")
-                    )
-            );
-
             ClusterPolicy.builder()
-                    .withName("policy-label--pod--release")
+                    .withName("policy-labels--pod--release")
                     .withValidationFailureAction(AUDIT)
                     .withRule(
                             ClusterPolicyRule.builder()
                                     .withName("label--release")
                                     .withMatchKind("Pod")
+                                    .withExcludeNamespaces(
+                                            "kube-system"
+                                    )
                                     .withValidateMessage(
                                             "Метка 'release' обязательна для всех Pod'ов."
                                     )
-                                    .withValidatePattern(pattern)
+                                    .withValidatePattern(validatePattern())
                                     .build()
                     )
                     .build();
 
             context.log().info("ReleasePolicy ✅");
+        }
+
+        private static Map<String, Object> validatePattern() {
+            return Map.of(
+                    "metadata", Map.of(
+                            "labels", Map.of("release", "?*")
+                    )
+            );
         }
     }
 }
