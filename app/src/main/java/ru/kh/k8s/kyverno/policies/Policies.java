@@ -5,18 +5,9 @@ import ru.kh.k8s.kyverno.policies.global.labels.RequireReleaseLabelPolicy;
 import ru.kh.k8s.kyverno.policies.global.resources.RequireResourceLimitsPolicy;
 
 /**
- * Агрегатор Kyverno-политик.
+ * Оркестрирует деплой Kyverno-политик.
  *
- * <p>Оркестрирует деплой всех Kyverno-политик через Pulumi:
- * <ul>
- *   <li>{@code global/*} — {@code ClusterPolicy} для всего кластера</li>
- *   <li>{@code namespaced/*} — {@code Policy} для конкретных неймспейсов</li>
- * </ul>
- * Каждая политика реализована в отдельном классе
- * (например, {@link RequireReleaseLabelPolicy}) и вызывается отсюда.</p>
- *
- * <p>Использует билдеры {@code ClusterPolicy} и {@code ClusterPolicyRule}
- * из библиотеки {@code kubernetes-support}.</p>
+ * <p>Агрегирует отдельные деплоеры политик в единую точку входа.
  */
 public class Policies {
 
@@ -55,24 +46,19 @@ public class Policies {
         }
 
         /**
-         * Деплоит все Kyverno ClusterPolicy.
+         * Деплоит все Kyverno-политики.
          *
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
         public void build() {
-            // Global policies (ClusterPolicy)
 
-            // Labels
             RequireReleaseLabelPolicy.builder()
                     .context(context)
                     .build();
 
-            // Resources
             RequireResourceLimitsPolicy.builder()
                     .context(context)
                     .build();
-
-            // Namespaced policies (Policy) — добавить по мере необходимости
 
             context.log().info("Policies ✅");
         }

@@ -8,15 +8,9 @@ import ru.kh.k8s.kyverno.services.kyverno.Kyverno;
 import ru.kh.k8s.kyverno.services.reporter.PolicyReporter;
 
 /**
- * Entry point for the Kyverno + Policy Reporter Pulumi deployment.
+ * Точка входа Pulumi-деплоя.
  *
- * <p>Orchestrates the deployment of two Helm releases and Kyverno policies:
- * <ol>
- *   <li>{@code Kyverno} — CNCF policy engine (admission controller, reports)</li>
- *   <li>{@code Policy Reporter} — policy reporting dashboard with optional Kyverno plugin</li>
- *   <li>{@code Policies} — global + namespaced Kyverno policies</li>
- * </ol>
- * All resources are deployed into the {@code kyverno} namespace.
+ * <p>Разворачивает Kyverno, Policy Reporter и Kyverno-политики в кластере.
  */
 public class App {
 
@@ -28,14 +22,11 @@ public class App {
     }
 
     /**
-     * Defines the deployment stack.
-     * <ol>
-     *   <li>{@link Kyverno} — Helm release {@code kyverno} v3.8.2</li>
-     *   <li>{@link PolicyReporter} — Helm release {@code policy-reporter} v3.9.0</li>
-     *   <li>{@link Policies} — global + namespaced Kyverno policies</li>
-     * </ol>
+     * Определение Pulumi-стека.
      *
-     * @param context the Pulumi context, injected by {@link Pulumi#run}
+     * <p>Разворачивает Helm-сервисы и Kyverno-политики.
+     *
+     * @param context контекст Pulumi
      */
     public static void stack(Context context) {
         Services.builder()

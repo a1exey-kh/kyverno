@@ -5,14 +5,9 @@ import ru.kh.k8s.kyverno.services.kyverno.Kyverno;
 import ru.kh.k8s.kyverno.services.reporter.PolicyReporter;
 
 /**
- * Агрегатор Helm-сервисов.
+ * Оркестрирует деплой Helm-сервисов.
  *
- * <p>Оркестрирует деплой Helm-релизов через Pulumi:
- * <ul>
- *   <li>{@link Kyverno} — Helm-чарт Kyverno</li>
- *   <li>{@link PolicyReporter} — Helm-чарт Policy Reporter</li>
- * </ul>
- * </p>
+ * <p>Агрегирует отдельные деплоеры Helm-релизов в единую точку входа.
  */
 public class Services {
 

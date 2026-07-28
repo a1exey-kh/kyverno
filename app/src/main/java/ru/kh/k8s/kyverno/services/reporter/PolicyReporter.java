@@ -5,14 +5,7 @@ import ru.kh.pulumi.kubernetes.helm.v3.Chart;
 import ru.kh.pulumi.kubernetes.helm.v3.Release;
 
 /**
- * Деплой Helm-чарта Policy Reporter.
- *
- * <p>Создаёт Helm-релиз {@code policy-reporter} на базе официального чарта
- * {@code policy-reporter/policy-reporter:3.9.0}
- * в неймспейсе {@code kyverno}.</p>
- *
- * <p>Включает UI-дашборд ({@code ui.enabled: true}) и Kyverno-плагин
- * ({@code plugin.kyverno.enabled: true}) для отображения BlockReports.</p>
+ * Деплой Policy Reporter через Helm-чарт.
  */
 public class PolicyReporter {
     /** Предотвращает прямое создание экземпляра. */
@@ -50,10 +43,6 @@ public class PolicyReporter {
 
         /**
          * Создаёт Helm-релиз Policy Reporter.
-         *
-         * <p>Релиз использует чарт {@code policy-reporter/policy-reporter} версии {@code 3.9.0}
-         * из проксирующего Helm-репозитория Nexus. Конфигурация чарта загружается
-         * из {@code app/src/main/resources/policy-reporter/helm/values.yaml}.</p>
          *
          * @throws NullPointerException если {@link #context(Context)} не был вызван перед сборкой
          */
